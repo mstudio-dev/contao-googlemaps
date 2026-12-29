@@ -1,0 +1,52 @@
+{#
+    DSGVO-konformes Google-Maps-Inhaltselement (Contao 5.6+ & 6.x)
+    Lädt die Google Maps API erst nach aktivem Klick (sofern require_consent aktiv).
+    Einwilligung widerrufen: <button data-gmaps-revoke type="button">Google-Maps-Einwilligung widerrufen</button>
+#}
+{% extends '@Contao/content_element/_base.html.twig' %}
+
+{% block content %}
+    {% if as_editor_view %}
+        <div class="tl_gray" style="padding: 8px 0;">
+            <strong>Google Map ({{ map_type }})</strong> – Zoom {{ zoom }}, {{ elements|length }} {{ elements|length == 1 ? 'Element' : 'Elemente' }}
+            {% if not has_api_key %}
+                <span style="color: #b91c1c;">(API-Key fehlt)</span>
+            {% endif %}
+        </div>
+    {% elseif not has_elements %}
+        <p>Keine Kartenelemente vorhanden.</p>
+    {% else %}
+        {% add 'ms_gmaps_css' to stylesheets %}
+            <link rel="stylesheet" href="{{ asset('bundles/contaogooglemaps/css/googlemaps.css') }}">
+        {% endadd %}
+
+        {% add 'ms_gmaps_js' to body %}
+            <script src="{{ asset('bundles/contaogooglemaps/js/googlemaps.js') }}" defer></script>
+        {% endadd %}
+
+        <div class="ms-gmap"
+             data-gmap-config="{{ map_config_json }}"
+             data-gmap-consent="{{ require_consent ? '1' : '0' }}"
+             style="{% if width > 0 %}max-width: {{ width }}px; {% endif %}height: {{ height }}px;">
+
+            <div id="{{ map_id }}" class="ms-gmap__canvas"></div>
+
+            {% if require_consent %}
+                <div class="ms-gmap__overlay">
+                    <div class="ms-gmap__box">
+                        <p class="ms-gmap__text">
+                            Diese Karte wird über Google Maps bereitgestellt. Beim Laden der Karte
+                            werden Daten an Google übertragen.
+                        </p>
+                        <button type="button" class="ms-gmap__btn">
+                            Karte laden
+                        </button>
+                        <a class="ms-gmap__privacy" href="{{ privacy_url }}">
+                            Datenschutzerklärung
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

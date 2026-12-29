@@ -1,18 +1,26 @@
 {
     "name": "mstudio/contao-googlemaps",
     "type": "contao-bundle",
-    "description": "Google Maps Extension for Contao 5.x (Upgrade from delahaye/dlh_googlemaps)",
-    "keywords": ["contao", "google maps", "maps", "marker"],
+    "description": "DSGVO-konforme Google-Maps-Erweiterung für Contao 5.7 & 6.x (Upgrade von delahaye/dlh_googlemaps)",
+    "keywords": ["contao", "google maps", "maps", "marker", "dsgvo"],
     "license": "LGPL-3.0-or-later",
     "authors": [
         {
-            "name": "Mstudio",
+            "name": "Markus Schnagl",
+            "email": "mail@mstudio.de",
+            "homepage": "https://mstudio.de",
             "role": "Developer"
         }
     ],
     "require": {
-        "php": "^8.1",
-        "contao/core-bundle": "^5.0"
+        "php": "^8.2",
+        "contao/core-bundle": "^5.6 || ^6.0",
+        "contao/manager-plugin": "^2.0",
+        "doctrine/dbal": "^3.6 || ^4.0",
+        "symfony/config": "^6.4 || ^7.0 || ^8.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-foundation": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0"
     },
     "autoload": {
         "psr-4": {
