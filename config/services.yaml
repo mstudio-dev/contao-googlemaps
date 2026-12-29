@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Mstudio\ContaoGooglemapsBundle\:
+    resource: '../src/'
+    exclude:
+      - '../src/ContaoManager'
+      - '../src/ContaoGooglemapsBundle.php'
+
+  Mstudio\ContaoGooglemapsBundle\Controller\ContentElement\GooglemapsController:
+    arguments:
+      $requireConsent: '%mstudio_contao_googlemaps.require_consent%'
+      $privacyUrl: '%mstudio_contao_googlemaps.privacy_url%'
